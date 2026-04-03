@@ -1,0 +1,54 @@
+=== Evaluation Info ===
+Config path: configs.sensor_selection.no_insole_or_footimu_config
+
+NOTE: The TCN model is side-agnostic (unilateral).
+It takes exactly 16 channels of ONE side and outputs 2 channels for that ONE side.
+Forward Pass Model Input shape (batch, channels, seq_len): [4, 16, 31560]
+Forward Pass Model Output shape (batch, channels, seq_len): [4, 2, 31560]
+To represent the full body, two forward passes were run (Left 'l' and Right 'r' separately) and merged into the outputs.
+
+Observation Inputs Evaluated (Total Channels=32):
+ - shank_imu_r_gyro_x
+ - shank_imu_r_gyro_y
+ - shank_imu_r_gyro_z
+ - shank_imu_r_accel_x
+ - shank_imu_r_accel_y
+ - shank_imu_r_accel_z
+ - thigh_imu_r_gyro_x
+ - thigh_imu_r_gyro_y
+ - thigh_imu_r_gyro_z
+ - thigh_imu_r_accel_x
+ - thigh_imu_r_accel_y
+ - thigh_imu_r_accel_z
+ - hip_angle_r
+ - hip_angle_r_velocity_filt
+ - knee_angle_r
+ - knee_angle_r_velocity_filt
+ - shank_imu_l_gyro_x
+ - shank_imu_l_gyro_y
+ - shank_imu_l_gyro_z
+ - shank_imu_l_accel_x
+ - shank_imu_l_accel_y
+ - shank_imu_l_accel_z
+ - thigh_imu_l_gyro_x
+ - thigh_imu_l_gyro_y
+ - thigh_imu_l_gyro_z
+ - thigh_imu_l_accel_x
+ - thigh_imu_l_accel_y
+ - thigh_imu_l_accel_z
+ - hip_angle_l
+ - hip_angle_l_velocity_filt
+ - knee_angle_l
+ - knee_angle_l_velocity_filt
+
+Target Labels Evaluated (Total Channels=4):
+ - hip_flexion_r_moment
+ - knee_angle_r_moment
+ - hip_flexion_l_moment
+ - knee_angle_l_moment
+
+=== Trial ID Map ===
+0 -> BT23/dynamic_walk_1_1
+1 -> BT23/jump_1_1
+2 -> BT24/incline_walk_1_1
+3 -> BT24/ball_toss_1_1

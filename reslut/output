@@ -1,0 +1,125 @@
++ printf 'Using default_config.\n'
++ python -u example.py
+Using default_config.
+Loading config file from configs.default_config.
+Loading BT23/jump_1_1.
+Loading BT23/dynamic_walk_1_1.
+Loading BT24/incline_walk_1_1.
+Loading BT24/ball_toss_1_1.
+BT23/jump_1_1 results:
+hip_flexion_r_moment RMSE: 0.0949038416147232 Nm/kg
+knee_angle_r_moment RMSE: 0.10010069608688354 Nm/kg
+BT23/dynamic_walk_1_1 results:
+hip_flexion_r_moment RMSE: 0.13966065645217896 Nm/kg
+knee_angle_r_moment RMSE: 0.09727824479341507 Nm/kg
+BT24/incline_walk_1_1 results:
+hip_flexion_r_moment RMSE: 0.12008363008499146 Nm/kg
+knee_angle_r_moment RMSE: 0.08807919174432755 Nm/kg
+BT24/ball_toss_1_1 results:
+hip_flexion_r_moment RMSE: 0.1309872418642044 Nm/kg
+knee_angle_r_moment RMSE: 0.15859736502170563 Nm/kg
++ printf '\nUsing sensor_selection.all_sensors_no_insole_config.\n'
++ python -u example.py --config_path configs.sensor_selection.all_sensors_no_insole_config
+
+Using sensor_selection.all_sensors_no_insole_config.
+Loading config file from configs.sensor_selection.all_sensors_no_insole_config.
+Loading BT23/jump_1_1.
+Loading BT23/dynamic_walk_1_1.
+Loading BT24/incline_walk_1_1.
+Loading BT24/ball_toss_1_1.
+BT23/jump_1_1 results:
+hip_flexion_r_moment RMSE: 0.10462211817502975 Nm/kg
+knee_angle_r_moment RMSE: 0.12058313190937042 Nm/kg
+BT23/dynamic_walk_1_1 results:
+hip_flexion_r_moment RMSE: 0.1306132674217224 Nm/kg
+knee_angle_r_moment RMSE: 0.10549455881118774 Nm/kg
+BT24/incline_walk_1_1 results:
+hip_flexion_r_moment RMSE: 0.11089121550321579 Nm/kg
+knee_angle_r_moment RMSE: 0.11022765934467316 Nm/kg
+BT24/ball_toss_1_1 results:
+hip_flexion_r_moment RMSE: 0.17165419459342957 Nm/kg
+knee_angle_r_moment RMSE: 0.1676694005727768 Nm/kg
++ printf '\nUsing sensor_selection.encoders_only_config.\n'
++ python -u example.py --config_path configs.sensor_selection.encoders_only_config
+
+Using sensor_selection.encoders_only_config.
+Loading config file from configs.sensor_selection.encoders_only_config.
+Loading BT23/jump_1_1.
+Loading BT23/dynamic_walk_1_1.
+Loading BT24/incline_walk_1_1.
+Loading BT24/ball_toss_1_1.
+BT23/jump_1_1 results:
+hip_flexion_r_moment RMSE: 0.13837186992168427 Nm/kg
+knee_angle_r_moment RMSE: 0.17994175851345062 Nm/kg
+BT23/dynamic_walk_1_1 results:
+hip_flexion_r_moment RMSE: 0.13979211449623108 Nm/kg
+knee_angle_r_moment RMSE: 0.13933809101581573 Nm/kg
+BT24/incline_walk_1_1 results:
+hip_flexion_r_moment RMSE: 0.16730189323425293 Nm/kg
+knee_angle_r_moment RMSE: 0.1468362957239151 Nm/kg
+BT24/ball_toss_1_1 results:
+hip_flexion_r_moment RMSE: 0.20157493650913239 Nm/kg
+knee_angle_r_moment RMSE: 0.1930505782365799 Nm/kg
++ printf '\nUsing sensor_selection.imus_only_config.\n'
++ python -u example.py --config_path configs.sensor_selection.imus_only_config
+
+Using sensor_selection.imus_only_config.
+Loading config file from configs.sensor_selection.imus_only_config.
+Loading BT23/jump_1_1.
+Loading BT23/dynamic_walk_1_1.
+Loading BT24/incline_walk_1_1.
+Loading BT24/ball_toss_1_1.
+BT23/jump_1_1 results:
+hip_flexion_r_moment RMSE: 0.12555156648159027 Nm/kg
+knee_angle_r_moment RMSE: 0.14333730936050415 Nm/kg
+BT23/dynamic_walk_1_1 results:
+hip_flexion_r_moment RMSE: 0.14180338382720947 Nm/kg
+knee_angle_r_moment RMSE: 0.12685847282409668 Nm/kg
+BT24/incline_walk_1_1 results:
+hip_flexion_r_moment RMSE: 0.15976497530937195 Nm/kg
+knee_angle_r_moment RMSE: 0.12323739379644394 Nm/kg
+BT24/ball_toss_1_1 results:
+hip_flexion_r_moment RMSE: 0.2034309059381485 Nm/kg
+knee_angle_r_moment RMSE: 0.1812286227941513 Nm/kg
++ printf '\nUsing sensor_selection.insole_only_config.\n'
++ python -u example.py --config_path configs.sensor_selection.insole_only_config
+
+Using sensor_selection.insole_only_config.
+Loading config file from configs.sensor_selection.insole_only_config.
+Loading BT23/jump_1_1.
+Loading BT23/dynamic_walk_1_1.
+Loading BT24/incline_walk_1_1.
+Loading BT24/ball_toss_1_1.
+BT23/jump_1_1 results:
+hip_flexion_r_moment RMSE: 0.26255813241004944 Nm/kg
+knee_angle_r_moment RMSE: 0.2658807039260864 Nm/kg
+BT23/dynamic_walk_1_1 results:
+hip_flexion_r_moment RMSE: 0.16385236382484436 Nm/kg
+knee_angle_r_moment RMSE: 0.1678045392036438 Nm/kg
+BT24/incline_walk_1_1 results:
+hip_flexion_r_moment RMSE: 0.24155943095684052 Nm/kg
+knee_angle_r_moment RMSE: 0.1826421320438385 Nm/kg
+BT24/ball_toss_1_1 results:
+hip_flexion_r_moment RMSE: 0.2851690351963043 Nm/kg
+knee_angle_r_moment RMSE: 0.3567138612270355 Nm/kg
++ printf '\nUsing sensor_selection.no_insole_or_footimu_config.\n'
++ python -u example.py --config_path configs.sensor_selection.no_insole_or_footimu_config
+
+Using sensor_selection.no_insole_or_footimu_config.
+Loading config file from configs.sensor_selection.no_insole_or_footimu_config.
+Loading BT23/jump_1_1.
+Loading BT23/dynamic_walk_1_1.
+Loading BT24/incline_walk_1_1.
+Loading BT24/ball_toss_1_1.
+BT23/jump_1_1 results:
+hip_flexion_r_moment RMSE: 0.10191710293292999 Nm/kg
+knee_angle_r_moment RMSE: 0.1331825852394104 Nm/kg
+BT23/dynamic_walk_1_1 results:
+hip_flexion_r_moment RMSE: 0.119839608669281 Nm/kg
+knee_angle_r_moment RMSE: 0.12740471959114075 Nm/kg
+BT24/incline_walk_1_1 results:
+hip_flexion_r_moment RMSE: 0.10336694121360779 Nm/kg
+knee_angle_r_moment RMSE: 0.0943969339132309 Nm/kg
+BT24/ball_toss_1_1 results:
+hip_flexion_r_moment RMSE: 0.18303097784519196 Nm/kg
+knee_angle_r_moment RMSE: 0.15846621990203857 Nm/kg

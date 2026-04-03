@@ -1,0 +1,8 @@
+{
+  "data_save_path": "data/samples",
+  "action_config_path": "config/action_config.json",
+  "default_max_trials": 6,
+  "check_data_type": [
+    "host"
+  ]
+}

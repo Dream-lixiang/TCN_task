@@ -1,0 +1,82 @@
+============================================================
+🔹 文件路径: TCN_task/data/BT23/dynamic_walk_1_1/Exo.csv
+🔹 数据形状: 31560 行(数据帧), 71 列(数据维度)
+🔹 采样频率 (帧率): 200 帧/秒 (Hz)
+🔹 数据总时长: 157.79 秒
+🔹 有效数据列数: 71 种
+====================================================================================================
+🔹 列名及中文解析翻译:
+索引    | 原始列名                                          | 中文翻译猜测
+----------------------------------------------------------------------------------------------------
+[000] | time                                          | 时间戳
+[001] | hip_angle_l                                   | 髋关节角度(左)
+[002] | hip_angle_l_velocity                          | 髋关节角度(左)角速度
+[003] | hip_angle_l_velocity_filt                     | 髋关节角度(左)角速度滤波后
+[004] | hip_angle_l_torque_estimated                  | 髋关节角度(左)力矩估算值
+[005] | hip_angle_l_torque_desired                    | 髋关节角度(左)力矩期望值
+[006] | hip_angle_l_torque_measured                   | 髋关节角度(左)力矩测量值
+[007] | hip_angle_l_torque_interaction                | 髋关节角度(左)力矩inter交流tion
+[008] | knee_angle_l                                  | 膝关节角度(左)
+[009] | knee_angle_l_velocity                         | 膝关节角度(左)角速度
+[010] | knee_angle_l_velocity_filt                    | 膝关节角度(左)角速度滤波后
+[011] | knee_angle_l_torque_estimated                 | 膝关节角度(左)力矩估算值
+[012] | knee_angle_l_torque_desired                   | 膝关节角度(左)力矩期望值
+[013] | knee_angle_l_torque_measured                  | 膝关节角度(左)力矩测量值
+[014] | knee_angle_l_torque_interaction               | 膝关节角度(左)力矩inter交流tion
+[015] | thigh_imu_l_accel_x                           | 大腿IMU(左)交流cel[X轴]
+[016] | thigh_imu_l_accel_y                           | 大腿IMU(左)交流cel[Y轴]
+[017] | thigh_imu_l_accel_z                           | 大腿IMU(左)交流cel[Z轴]
+[018] | thigh_imu_l_gyro_x                            | 大腿IMU(左)陀螺仪[X轴]
+[019] | thigh_imu_l_gyro_y                            | 大腿IMU(左)陀螺仪[Y轴]
+[020] | thigh_imu_l_gyro_z                            | 大腿IMU(左)陀螺仪[Z轴]
+[021] | shank_imu_l_accel_x                           | 小腿IMU(左)交流cel[X轴]
+[022] | shank_imu_l_accel_y                           | 小腿IMU(左)交流cel[Y轴]
+[023] | shank_imu_l_accel_z                           | 小腿IMU(左)交流cel[Z轴]
+[024] | shank_imu_l_gyro_x                            | 小腿IMU(左)陀螺仪[X轴]
+[025] | shank_imu_l_gyro_y                            | 小腿IMU(左)陀螺仪[Y轴]
+[026] | shank_imu_l_gyro_z                            | 小腿IMU(左)陀螺仪[Z轴]
+[027] | foot_imu_l_accel_x                            | 脚部IMU(左)交流cel[X轴]
+[028] | foot_imu_l_accel_y                            | 脚部IMU(左)交流cel[Y轴]
+[029] | foot_imu_l_accel_z                            | 脚部IMU(左)交流cel[Z轴]
+[030] | foot_imu_l_gyro_x                             | 脚部IMU(左)陀螺仪[X轴]
+[031] | foot_imu_l_gyro_y                             | 脚部IMU(左)陀螺仪[Y轴]
+[032] | foot_imu_l_gyro_z                             | 脚部IMU(左)陀螺仪[Z轴]
+[033] | insole_l_force_y                              | 鞋垫压力(左)受力[Y轴]
+[034] | insole_l_cop_x                                | 鞋垫压力(左)压力中心(CoP)[X轴]
+[035] | insole_l_cop_z                                | 鞋垫压力(左)压力中心(CoP)[Z轴]
+[036] | hip_angle_r                                   | 髋关节角度(右)
+[037] | hip_angle_r_velocity                          | 髋关节角度(右)角速度
+[038] | hip_angle_r_velocity_filt                     | 髋关节角度(右)角速度滤波后
+[039] | hip_angle_r_torque_estimated                  | 髋关节角度(右)力矩估算值
+[040] | hip_angle_r_torque_desired                    | 髋关节角度(右)力矩期望值
+[041] | hip_angle_r_torque_measured                   | 髋关节角度(右)力矩测量值
+[042] | hip_angle_r_torque_interaction                | 髋关节角度(右)力矩inter交流tion
+[043] | knee_angle_r                                  | 膝关节角度(右)
+[044] | knee_angle_r_velocity                         | 膝关节角度(右)角速度
+[045] | knee_angle_r_velocity_filt                    | 膝关节角度(右)角速度滤波后
+[046] | knee_angle_r_torque_estimated                 | 膝关节角度(右)力矩估算值
+[047] | knee_angle_r_torque_desired                   | 膝关节角度(右)力矩期望值
+[048] | knee_angle_r_torque_measured                  | 膝关节角度(右)力矩测量值
+[049] | knee_angle_r_torque_interaction               | 膝关节角度(右)力矩inter交流tion
+[050] | thigh_imu_r_accel_x                           | 大腿IMU(右)交流cel[X轴]
+[051] | thigh_imu_r_accel_y                           | 大腿IMU(右)交流cel[Y轴]
+[052] | thigh_imu_r_accel_z                           | 大腿IMU(右)交流cel[Z轴]
+[053] | thigh_imu_r_gyro_x                            | 大腿IMU(右)陀螺仪[X轴]
+[054] | thigh_imu_r_gyro_y                            | 大腿IMU(右)陀螺仪[Y轴]
+[055] | thigh_imu_r_gyro_z                            | 大腿IMU(右)陀螺仪[Z轴]
+[056] | shank_imu_r_accel_x                           | 小腿IMU(右)交流cel[X轴]
+[057] | shank_imu_r_accel_y                           | 小腿IMU(右)交流cel[Y轴]
+[058] | shank_imu_r_accel_z                           | 小腿IMU(右)交流cel[Z轴]
+[059] | shank_imu_r_gyro_x                            | 小腿IMU(右)陀螺仪[X轴]
+[060] | shank_imu_r_gyro_y                            | 小腿IMU(右)陀螺仪[Y轴]
+[061] | shank_imu_r_gyro_z                            | 小腿IMU(右)陀螺仪[Z轴]
+[062] | foot_imu_r_accel_x                            | 脚部IMU(右)交流cel[X轴]
+[063] | foot_imu_r_accel_y                            | 脚部IMU(右)交流cel[Y轴]
+[064] | foot_imu_r_accel_z                            | 脚部IMU(右)交流cel[Z轴]
+[065] | foot_imu_r_gyro_x                             | 脚部IMU(右)陀螺仪[X轴]
+[066] | foot_imu_r_gyro_y                             | 脚部IMU(右)陀螺仪[Y轴]
+[067] | foot_imu_r_gyro_z                             | 脚部IMU(右)陀螺仪[Z轴]
+[068] | insole_r_force_y                              | 鞋垫压力(右)受力[Y轴]
+[069] | insole_r_cop_x                                | 鞋垫压力(右)压力中心(CoP)[X轴]
+[070] | insole_r_cop_z                                | 鞋垫压力(右)压力中心(CoP)[Z轴]
+====================================================================================================

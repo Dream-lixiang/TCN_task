@@ -1,0 +1,321 @@
+{
+    "FlatGround/平地": {
+        "StaticPoses/静止姿态": {
+            "Standing/站立": {
+                "基础动作": true,
+                "动作变量": null,
+                "说明": "自然站立，双脚与肩同宽，双手自然下垂，闭眼，保持5秒，所有动作重复3次，没有标注左右腿谁为主动侧的则遵循左右左的原则（先动左脚or先动右脚）",
+                "max_trials": 4
+            },
+            "SingleStand/单腿站立": {
+                "基础动作": true,
+                "动作变量": [
+                    "Left/左腿",
+                    "Right/右腿"
+                ],
+                "说明": "保持单腿站立姿势，另一腿抬起离地20cm，保持平衡5秒，非站立侧姿态随意但需要明显离地",
+                "max_trials": 3
+            },
+            "Squat/深蹲起": {
+                "基础动作": true,
+                "动作变量": [
+                    "Half/半蹲",
+                    "Full/全蹲"
+                ],
+                "说明": "双脚与肩同宽，保持身体平衡下蹲，大腿与地面呈45°/90°角,保持3秒然后站起，半蹲三次分别为重心居中、重心偏左、重心偏右",
+                "max_trials": 1
+            },
+            "BendingOver/俯身": {
+                "基础动作": true,
+                "动作变量": [
+                    "50cm/只弯腰",
+                    "0cm/屈膝弯腰"
+                ],
+                "说明": "双脚站稳，自然俯身，如同捡东西动作，保持3-5秒",
+                "max_trials": 2
+            }
+        },
+        "CyclicLocomotion/周期性运动": {
+            "NormalWalk/正常行走": {
+                "基础动作": true,
+                "动作变量": [
+                    "Slow/慢",
+                    "Medium/中",
+                    "FastS/快走缓停",
+                    "FastF/快走急停"
+                ],
+                "说明": "直线行走10米，保持稳定速度,慢0.5m/s,中1m/s, 快1.5m/s,步幅可自由调整，所有速度均为参考值，实际由个人习惯决定",
+                "max_trials": 3
+            },
+            "NormalRun/正常跑步": {
+                "基础动作": true,
+                "动作变量": [
+                    "Slow/慢",
+                    "MediumS/中跑缓停",
+                    "MediumF/中跑急停",
+                    "FastS/快"
+                ],
+                "说明": "直线跑步10米，保持稳定速度，慢中快体感决定， 慢跑时关节角度尽量大，要有明显的双脚离地的感觉和实际离地距离",
+                "max_trials": 3
+            },
+            "BackwardWalk/后退行走": {
+                "基础动作": true,
+                "动作变量": [
+                    "Slow/慢",
+                    "Fast/快"
+                ],
+                "说明": "向后直线行走5米，注意安全",
+                "max_trials": 3
+            },
+            "SidewayWalk/侧向行走": {
+                "基础动作": true,
+                "动作变量": [
+                    "Left/左",
+                    "LeftForward/左前",
+                    "LeftBackward/左后",
+                    "Right/右",
+                    "RightForward/右前",
+                    "RightBackward/右后"
+                ],
+                "说明": "侧边、侧前、侧后行走5米，身体面向不变",
+                "max_trials": 3
+            },
+            "CrossoverStep/交叉步": {
+                "基础动作": true,
+                "动作变量": [
+                    "Left/左",
+                    "Right/右"
+                ],
+                "说明": "交叉步行走5米，注意身体平衡",
+                "max_trials": 3
+            },
+            "HighKneeWalk/高抬腿走": {
+                "基础动作": true,
+                "动作变量": [
+                    "Original/原地",
+                    "Slow/慢",
+                    "Fast/快"
+                ],
+                "说明": "高抬腿行走5米，注意膝盖高度和步幅，慢0.5m/s,快1.0m/s",
+                "max_trials": 3
+            },
+            "HighKneeRun/高抬腿跑": {
+                "基础动作": true,
+                "动作变量": [
+                    "Slow/慢",
+                    "Fast/快"
+                ],
+                "说明": "高抬腿跑步5米，注意膝盖高度和步幅，慢快体感决定",
+                "max_trials": 3
+            },
+            "LungeWalk/弓步走": {
+                "基础动作": true,
+                "动作变量": [
+                    "Slow/慢",
+                    "Fast/快"
+                ],
+                "说明": "弓步行走5米，注意膝盖和脚尖方向，慢0.5m/s,快1.0m/s",
+                "max_trials": 3
+            }
+        },
+        "AcyclicActions/非周期性动作": {
+            "ChangeDirection/变向": {
+                "基础动作": true,
+                "动作变量": [
+                    "LeftW/左转走",
+                    "RightW/右转走",
+                    "UturnW/掉头走",
+                    "LeftR/左转跑",
+                    "RightR/右转跑",
+                    "UturnR/掉头跑"
+                ],
+                "说明": "在行走或跑步状态下，向左、右或掉头变向，变向后保持两步后可再次变向",
+                "max_trials": 3
+            },
+            "Turn/转身": {
+                "基础动作": true,
+                "动作变量": [
+                    "Left90",
+                    "Left180",
+                    "Right90",
+                    "Right180"
+                ],
+                "说明": "原地转身指定角度，保持身体平衡",
+                "max_trials": 3
+            },
+            "Jump/跳跃": {
+                "基础动作": true,
+                "动作变量": [
+                    "SingleFoward/单脚",
+                    "SingleBackward/单脚后跳",
+                    "SingleSide/单脚侧跳",
+                    "DoubleFoward/双脚",
+                    "DoubleBackward/双脚后跳",
+                    "DoubleSide/双脚侧跳"
+                ],
+                "说明": "原地或向前跳跃，注意落地时的平衡和稳定",
+                "max_trials": 3
+            },
+            "Kick/踢腿": {
+                "基础动作": true,
+                "动作变量": [
+                    "Front/前踢",
+                    "Side/侧踢",
+                    "Back/后踢"
+                ],
+                "说明": "原地或向前踢腿，注意膝盖和脚尖方向",
+                "max_trials": 3
+            },
+            "StepOver/跨步": {
+                "基础动作": true,
+                "动作变量": [
+                    "Left/左脚跨步",
+                    "Right/右脚跨步"
+                ],
+                "说明": "跨过障碍物或标志物，高度30cm，注意身体平衡",
+                "max_trials": 3
+            }
+        }
+    },
+    "Stairs/楼梯": {
+        "Ascending/上楼": {
+            "Up/走楼上": {
+                "基础动作": true,
+                "动作变量": [
+                    "SingleWalk/单阶单脚走",
+                    "SingleRun/单阶单脚跑",
+                    "SingleSS/单阶单脚启停",
+                    "DoubleWalk/双阶单脚走",
+                    "DoubleRun/双阶单脚跑",
+                    "DoubleSS/双阶单脚启停",
+                    "DoublePW/双阶并脚走",
+                    "Sidewalk/侧向并腿上楼"
+                ],
+                "说明": "以正常步速上楼，保持节奏，停止动作包括并脚停和单脚停",
+                "max_trials": 3
+            }
+        },
+        "Descending/下楼": {
+            "WalkDown/走": {
+                "基础动作": true,
+                "动作变量": [
+                    "SingleWalk/单阶单脚走",
+                    "SingleRun/单阶单脚跑",
+                    "SingleSS/单阶单脚启停",
+                    "DoubleWalk/双阶单脚走",
+                    "DoubleRun/双阶单脚跑",
+                    "DoubleSS/双阶单脚启停",
+                    "DoublePW/双阶并脚走",
+                    "Sidewalk/侧向并腿下楼",
+                    "BackWard2/后退并腿下"
+                ],
+                "说明": "以正常步速下楼，保持节奏, 停止动作包括并脚停和单脚停",
+                "max_trials": 3
+            }
+        }
+    },
+    "Ramp/斜坡": {
+        "Ascending/上坡": {
+            "WalkUp/走上坡": {
+                "基础动作": true,
+                "动作变量": [
+                    "10dps",
+                    "20dps",
+                    "30dps"
+                ],
+                "说明": "以正常步速上坡，保持身体平衡",
+                "max_trials": 3
+            },
+            "RunUp/跑上坡": {
+                "基础动作": true,
+                "动作变量": [
+                    "10dps",
+                    "20dps",
+                    "30dps"
+                ],
+                "说明": "以快速步速上坡，注意安全",
+                "max_trials": 3
+            }
+        },
+        "Descending/下坡": {
+            "WalkDown/走下坡": {
+                "基础动作": true,
+                "动作变量": [
+                    "10dps",
+                    "20dps",
+                    "30dps"
+                ],
+                "说明": "以正常步速下坡，保持身体平衡",
+                "max_trials": 3
+            },
+            "RunDown/跑下坡": {
+                "基础动作": true,
+                "动作变量": [
+                    "10dps",
+                    "20dps",
+                    "30dps"
+                ],
+                "说明": "以快速步速下坡，注意安全",
+                "max_trials": 3
+            }
+        },
+        "Transition/过渡": {
+            "TransitionUp/上坡过渡": {
+                "基础动作": true,
+                "动作变量": [
+                    "10dps",
+                    "20dps",
+                    "30dps"
+                ],
+                "说明": "从平地到斜坡的过渡，注意脚步的稳定性",
+                "max_trials": 3
+            },
+            "TransitionDown/下坡过渡": {
+                "基础动作": true,
+                "动作变量": [
+                    "10dps",
+                    "20dps",
+                    "30dps"
+                ],
+                "说明": "从斜坡到平地的过渡，注意脚步的稳定性",
+                "max_trials": 3
+            },
+            "Traverse/横穿斜坡": {
+                "基础动作": true,
+                "动作变量": [
+                    "Left10dps/左",
+                    "Right10dps/右",
+                    "Left20dps/左",
+                    "Right20dps/右"
+                ],
+                "说明": "在斜坡上进行横向移动，注意身体平衡",
+                "max_trials": 3
+            }
+        }
+    },
+    "Interaction/交互": {
+        "Lean/斜靠": {
+            "LeanLeft/左斜靠": {
+                "基础动作": true,
+                "动作变量": [
+                    "Left10dps/左10度",
+                    "Right10dps/右10度",
+                    "Forward10dps/前10度",
+                    "Forward90dps/俯卧撑",
+                    "Backward10dps/后10度"
+                ],
+                "说明": "身体向倾斜，靠外力保持平衡，手可扶住支撑物",
+                "max_trials": 3
+            },
+            "SitStand/坐站": {
+                "基础动作": true,
+                "动作变量": [
+                    "Sit/站到坐",
+                    "Stand/坐站起"
+                ],
+                "说明": "从站立到坐下或从坐下到站起的动作，按舒服的方式进行",
+                "max_trials": 3
+            }
+        }
+    }
+}

@@ -1,0 +1,34 @@
+{
+  "curves": {},
+  "formulas": {
+    "knee_angle_l_torque_desired": "x*10"
+  },
+  "color_map": {
+    "knee_angle_l_torque_desired": [
+      255,
+      0,
+      0
+    ],
+    "knee_angle_l_torque_interaction": [
+      0,
+      0,
+      255
+    ],
+    "thigh_imu_l_accel_z": [
+      0,
+      255,
+      0
+    ],
+    "shank_imu_l_accel_x": [
+      255,
+      165,
+      0
+    ]
+  },
+  "line_styles": {},
+  "visible_curves": [
+    "shank_imu_l_accel_x",
+    "thigh_imu_l_accel_z",
+    "knee_angle_l_torque_desired"
+  ]
+}

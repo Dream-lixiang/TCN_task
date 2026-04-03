@@ -1,0 +1,24 @@
+============================================================
+🔹 文件路径: TCN_task/data/BT23/dynamic_walk_1_1/Joint_Moments_Filt.csv
+🔹 数据形状: 31560 行(数据帧), 13 列(数据维度)
+🔹 采样频率 (帧率): 200 帧/秒 (Hz)
+🔹 数据总时长: 157.79 秒
+🔹 有效数据列数: 13 种
+====================================================================================================
+🔹 列名及中文解析翻译:
+索引    | 原始列名                                          | 中文翻译猜测
+----------------------------------------------------------------------------------------------------
+[000] | time                                          | 时间戳
+[001] | hip_flexion_l_moment                          | 髋关节屈伸(左)力矩
+[002] | hip_adduction_l_moment                        | 髋关节adduction(左)力矩
+[003] | hip_rotation_l_moment                         | 髋关节rotation(左)力矩
+[004] | knee_angle_l_moment                           | 膝关节角度(左)力矩
+[005] | ankle_angle_l_moment                          | ankle角度(左)力矩
+[006] | subtalar_angle_l_moment                       | subtalar角度(左)力矩
+[007] | hip_flexion_r_moment                          | 髋关节屈伸(右)力矩
+[008] | hip_adduction_r_moment                        | 髋关节adduction(右)力矩
+[009] | hip_rotation_r_moment                         | 髋关节rotation(右)力矩
+[010] | knee_angle_r_moment                           | 膝关节角度(右)力矩
+[011] | ankle_angle_r_moment                          | ankle角度(右)力矩
+[012] | subtalar_angle_r_moment                       | subtalar角度(右)力矩
+====================================================================================================

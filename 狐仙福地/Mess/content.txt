@@ -1,0 +1,684 @@
+/////  OVERVIEW  /////
+Dataset for Task-Agnostic Exoskeleton Control via Biological Joint Moment Estimation
+Corresponding Author: Dean Molinaro, molinarodean@gmail.com
+Collection details and explanation included in methods section of the associated publication
+Date last modified: 10/16/2023
+
+File Structure:
+Phase1And2 and Phase3 both have the same structure shown below. 
+Phase1And2 contains training data for the model separated into data phase 1 (BT01-BT12) where unpowered data was collected for all tasks and heuristic controller data was collected for some tasks and data phase 2 (BT13-BT17) where a preliminary model was deployed and all tasks were powered.
+Phase3 contains the validation data for model performance from data phase 3. Three users (BT01, BT02, and BT13) returned but their data was witheld from the training data for their deployed model, and the final seven were new users (BT18-BT24). The exoskeleton was powered for all tasks.
+Phase##
+	Complete
+		<subject>
+			<base task name> Same contents as the subject specific directories in the Parsed folder but with all of the transition data from the entire base task
+				Activity_Flag.csv: True if task is actively occurring at each instance in time (boolean).
+				Bio_Joint_Moments.csv: Filtered biological joint moments (Nm/kg) computed from the net moments from opensim minus the interaction exo torque (measured minus motor dynamics) at 200 Hz.
+				Bio_Joint_Power.csv: Biological joint power (W/kg) computed from the opensim based velocities and the biological joint moment at 200 Hz.
+				Exo.csv: Actual exoskeleton sensor data (Hip + Knee Encoders, Thigh + Shank + Foot IMUs, Insoles), estimated moment if the joint moment estimator was running, desired torque (only valid when exo is turned on), measured torque computed from the motor driver current, interaction torque computed from the measured torque minus the motor dynamics upsampled from 55 Hz to 200 Hz.
+				Exo_Sim.csv: Simulated analog to the above exo sensor data where sensors are simulated based on the opensim model at 200 Hz.
+				GroundFrame_GRFs.csv: Measured ground reaction forces (Force in N and COP in m) in the OpenSim global frame at 200 Hz (y-axis is vertical).
+				Joint_Angles.csv: Joint kinematics from opensim (deg) at 200 Hz.
+				Joint_Angles_Filt.csv: Joint kinematics from opensim (deg) lowpass filtered at 6 Hz with a 5th order butterworth filter at 200 Hz.
+				Joint_Moments.csv: Net joint moments directly from opensim (Nm/kg) at 200 Hz.
+				Joint_Moments_Filt.csv: Net joint moments from opensim (Nm/kg) lowpass filtered at 6 Hz with a 5th order butterworth filter at 200 Hz.
+				Joint_Velocities.csv: Joint velocities (deg/s) computed using central finite differencing of Joint_Angles_Filt data at 200 Hz.
+				Net_Joint_Powers.csv: Joint powers (W/kg) from the filtered joint moments and the joint velocities at 200 Hz.
+				Virtual_IMUs.csv: Simulated accel and gyro data for general pelvis, thigh, shank, and foot (m/s2 and deg/s) at 200 Hz.
+				Virtual_Insoles.csv: Measured ground reaction forces (Force in N and COP in m) in calcn_l and calcn_r frames at 200 Hz.
+	Parsed
+		<subject>
+			<task name> Same contents as above split into different conditions with transition data removed. See the bottom of this document for file headers
+				<subject>_<task name>_activity_flag.csv: True if task is actively occurring at each instance in time (boolean).
+				<subject>_<task name>_angle.csv: Joint kinematics from opensim (deg) at 200 Hz.
+				<subject>_<task name>_angle_filt.csv: Joint kinematics from opensim (deg) lowpass filtered at 6 Hz with a 5th order butterworth filter at 200 Hz.
+				<subject>_<task name>_exo.csv: Actual exoskeleton sensor data (Hip + Knee Encoders, Thigh + Shank + Foot IMUs, Insoles), estimated moment if the joint moment estimator was running, desired torque if the exoskeleton was powered, measured torque computed from the motor driver current, interaction torque computed from the measured torque minus the motor dynamics upsampled from 55 Hz to 200 Hz.
+				<subject>_<task name>_exo_sim.csv: Simulated analog to the above exo sensor data where sensors are simulated based on the opensim model at 200 Hz.
+				<subject>_<task name>_grf.csv: Measured ground reaction forces (Force in N and COP in m) in the OpenSim global frame at 200 Hz (y-axis is vertical).
+				<subject>_<task name>_imu_sim.csv: Simulated accel and gyro data for general pelvis, thigh, shank, and foot (m/s2 and deg/s) at 200 Hz.
+				<subject>_<task name>_insole_sim.csv: Measured ground reaction forces in calcn_l and calcn_r frames at 200 Hz.
+				<subject>_<task name>_moment.csv: Net joint moments straight from opensim (Nm/kg) at 200 Hz.
+				<subject>_<task name>_moment_filt.csv: Net joint moments from opensim (Nm/kg) lowpass filtered with a 5th order butterworth filter and cutoff frequency of 6 Hz at 200 Hz.
+				<subject>_<task name>_moment_filt_bio.csv: Filtered biological joint moments (Nm/kg) computed from the net moments from opensim minus the interaction exo torque (measured minus motor dynamcis) at 200 Hz.
+				<subject>_<task name>_power.csv: Joint powers (W/kg) from the filtered joint moments and the joint velocities at 200 Hz.
+				<subject>_<task name>_power_bio.csv: Biological joint power (W/kg) computed from the opensim based velocities and the biological joint moment at 200 Hz.
+				<subject>_<task name>_power_exo.csv: Exo joint power (W/kg) computed from the opensim based velocities and the exo interaction torque at 200 Hz.
+				<subject>_<task name>_velocity.csv: Joint velocities (deg/s) computed using centeral finite differencing of Joint_Angles_Filt data at 200 Hz.
+	Segmented
+		<subject> Segmented files are included for all cyclic tasks. BT01-BT09 and BT24 include segmented files for all tasks
+			<task_name>_parsing.mat: A mat file containing matrices for right and left where each row represents a cycle and the first column is the start time and the second is the end time (if a further breakdown is necessary a types cell array is included with those types and the files are then right_<type> and left_<type>)
+			<task_name>_segmentation(optional _<type>).mat: A mat file with angle, moment, power, and velocity structs that contain segmented data and avg data based on the tasks and further delineations as specified by <type>
+
+Note: <task name> is constructed as <base task name>_<vicon trial number>_<exo assistance condition on/off>_<task description>. <vicon trial number> is not consistent across subjects and can largely be ignored since it was only used to increment the trial names when collecting <base task name> data in separate Vicon collections during each experiment. This was implemented to reduce experimental complexity.
+	
+/////  SUBJECT MASS  /////
+
+Phase1And2
+Masses are presented as w/o exo | w/ exo
+BT01: 80.59 kg | 87.02 kg
+BT02: 72.24 kg | 79.09 kg
+BT03: 95.29 kg | 101.52 kg
+BT04: 98.23 kg | 106.04 kg
+BT06: 79.33 kg | 85.78 kg | 85.14 kg (day 2 testing w/ exo)
+BT07: 64.49 kg | 70.61 kg | 71.19 kg (day 2 testing w/ exo)
+BT08: 69.13 kg | 75.67 kg
+BT09: 82.31 kg | 88.97 kg
+BT10: 93.45 kg | 100.11 kg
+BT11: 50.39 kg | 56.98 kg
+BT12: 78.15 kg | 84.62 kg
+BT13: 89.85 kg | 96.74 kg | 96.50 kg (day 2 testing w/ exo)
+BT14: 67.30 kg | 74.35 kg
+BT15: 58.40 kg | 65.87 kg
+BT16: 64.33 kg | 72.03 kg
+BT17: 60.03 kg | 67.36 kg
+
+Phase3
+A detailed breakdown of the exact mass of each opensim model used for the Phase3 data is provided in the Statics.csv file within each subject folder in the complete data.
+BT01: 77.29 kg | 84.28 kg
+BT02: 72.33 kg | 79.10 kg | 69.83 kg (day 2 testing w/o exo)| 76.74 kg (day 2 testing w/ exo)
+BT13: 88.99 kg | 96.03 kg | 86.91 kg (day 2 testing w/o exo)| 93.80 kg (day 2 testing w/ exo)
+BT18: 67.96 kg | 74.96 kg | 68.37 kg (day 2 testing w/o exo)| 75.23 kg (day 2 testing w/ exo)
+BT19: 69.95 kg | 76.84 kg	
+BT20: 55.44 kg | 62.50 kg	
+BT21: 58.85 kg | 65.86 kg	
+BT22: 76.79 kg | 84.27 kg	
+BT23: 67.23 kg | 74.24 kg | 67.16 kg (day 2 testing w/o exo)| 73.93 kg (day 2 testing w/ exo)
+BT24: 77.79 kg | 84.84 kg | 79.56 kg (day 2 testing w/o exo)| 87.15 kg (day 2 testing w/ exo)
+
+
+/////  GENERAL NOTES  /////
+Biological joint DOFs follow OpenSim conventions:
+	- Hip flexion, knee extension, and ankle plantarflexion is positive.
+	- Hip adduction, hip internal rotation, and subtalar inversion is positive.
+Exo coordinate systems follow:
+	- Extension is positive. Flexion is negative.
+Due to a failure in one of the loadcells on our instrumented treadmill, there are several trials where the resulting joint torques are invalid. The invalid data has been NaNd in the dataset.
+- BT01 (Phase1)
+	- Invalid left leg joint torques
+		- incline_walk_3_down5_on
+		- incline_walk_4_down5_off
+		- incline_walk_5_down10_on
+		- incline_walk_6_down10_off
+	- Invalid right leg joint torques
+		- dynamic_walk_1_butt-kicks_on
+		- dynamic_walk_1_high-knees_on
+		- dynamic_walk_2_butt-kicks_off
+		- dynamic_walk_2_heel-walk_off
+		- dynamic_walk_2_high-knees_off
+		- dynamic_walk_2_toe-walk_off
+		- incline_walk_3_up5_on
+		- incline_walk_4_up5_off
+		- incline_walk_5_up10_on
+		- incline_walk_6_up10_off
+		- normal_walk_1_0-6_on
+		- normal_walk_1_1-2_on
+		- normal_walk_1_1-8_on
+		- normal_walk_3_0-6_off
+		- normal_walk_3_1-2_off
+		- normal_walk_3_1-8_off
+		- normal_walk_3_shuffle_off
+		- normal_walk_3_skip_off
+		- obstacle_walk_1_off
+		- walk_backward_1_0-6_off
+		- walk_backward_1_0-6_on
+		- walk_backward_1_0-8_off
+		- walk_backward_1_0-8_on
+		- walk_backward_1_1-0_off
+		- walk_backward_1_1-0_on
+		- weighted_walk_1_25lbs_off
+		- weighted_walk_1_25lbs_on
+- BT02 (Phase1)
+	- Invalid left leg joint torques (none)
+	- Invalid right leg joint torques
+		- obstacle_walk_1_off
+- BT03
+	- Invalid left leg joint torques (none)
+	- Invalid right leg joint torques
+		- obstacle_walk_1_off
+
+/////  BT01 (Training Data) SPECIFIC NOTES  /////
+curb_up_1_on is not split into left and right trials
+
+/////  BT02 (Training Data) SPECIFIC NOTES  /////
+lunges_1_1 has an extra set
+
+/////  BT03 SPECIFIC NOTES  /////
+lunges_1_1 has two extra sets
+Includes additional trial using hilo-inspired controller for incline walking at 1.0 m/s and level walking at 1.2 m/s (see _hilo trials)
+Missing side_shuffle and tire_run trials (missing exo data)
+
+/////  BT06 SPECIFIC NOTES  /////
+left treadmill belt ML GRF is zero (+noise) for all trials
+
+/////  BT07 SPECIFIC NOTES  /////
+stairs_2 has two extra trials (stairs_2_11_up_off and stairs_2_12_down_on)
+Includes additional trial using hilo-inspired controller for incline walking at 1.0 m/s (see _hilo trials)
+Contains an additional set of walk_backward trials (walk_backward_2_1)
+	- This was collected because one leg was unpowered in walk_backward_1_1
+
+/////  BT08 SPECIFIC NOTES  /////
+Includes additional trial using hilo-inspired controller for incline walking at 1.0 m/s and level walking at 1.2 m/s (see _hilo trials)
+
+/////  BT09 SPECIFIC NOTES  /////
+Includes additional trial using hilo-inspired controller for incline walking at 1.0 m/s and level walking at 1.2 m/s (see _hilo trials)
+Shank IMU fell off of exo during lift_weight_1_2 (deleted). Recollected trial (lift_weight_1_3).
+
+/////  BT10 SPECIFIC NOTES  /////
+stairs_2 has two extra trials (stairs_2_11_up_off and stairs_2_12_down_on)
+
+/////  BT11 SPECIFIC NOTES  /////
+curb_down_1_1 and curb_down_1_2 are not segmented into -left and -right trials since subject did not consistently start with the same foot on each pass.
+Includes additional trial using hilo-inspired controller for incline walking at 1.0 m/s and level walking at 1.2 m/s (see _hilo trials)
+
+/////  BT12 SPECIFIC NOTES  /////
+Includes additional trials (normal_walk_1_1_0-6_on and normal_walk_1_1_1-2_on) because exo failed during this trial so we restarted it from the beginning (normal_walk_2_1).
+Includes additional trial using hilo-inspired controller for level walking at 1.2 m/s (see _hilo trials)
+
+/////  BT13 (Training Data) SPECIFIC NOTES  /////
+First subject collected running joint torque estimator in-the-loop but used altered assistance levels
+	- Day 1 commanding around net joint torque instead of bio torque (10% Hip, 8% Knee, 100 ms Hip + lpf, 50 ms Knee + lpf)
+	- Day 2 commanding around bio torque (20% Hip, 10% Knee, 100 ms Hip + lpf, 50 ms Knee + lpf)
+Missing curb_down_1_1_left_on, curb_down_1_1_right_on, curb_up_1_1_right_on, dynamic_walk_1_1_high-knees_on, stairs_1_1_4 (2 extra stairs trials)
+
+/////  BT14 SPECIFIC NOTES  /////
+Subject collected running joint torque estimator in-the-loop but with altered assistance levels
+	- Commanding around bio torque (20% Hip, 10% Knee, 100 ms Hip + lpf, 50 ms Knee + lpf)
+Missing stairs_1_1_8
+
+/////  BT15 SPECIFIC NOTES  /////
+Subject collected running joint torque estimator in-the-loop but with altered assistance levels
+	- Commanding around bio torque (20% Hip, 10% Knee, 100 ms Hip + lpf, 50 ms Knee + lpf)
+
+/////  BT16 SPECIFIC NOTES  /////
+Subject collected running joint torque estimator in-the-loop but with altered assistance levels
+	- Commanding around bio torque (20% Hip, 10% Knee, 100 ms Hip + lpf, 50 ms Knee + lpf)
+
+/////  BT17 SPECIFIC NOTES  /////
+Subject collected running joint torque estimator in-the-loop but with altered assistance levels
+	- Commanding around bio torque (20% Hip, 10% Knee, 100 ms Hip + lpf, 50 ms Knee + lpf)
+lunges_1_1 has one extra set (lunges_1_1_set6_on)
+Missing side_shuffle_1_1
+
+/////  BT20 SPECIFIC NOTES  /////
+Missing walk_backward_1_1_1-0_on (subject did not feel comfortable with the trial)
+
+/////  BT23 SPECIFIC NOTES  /////
+Missing exo data for stairs_2
+Missing walk_backward_1_1_1-0_on (subject did not feel comfortable with the trial)
+
+
+///// TASK DESCRIPTIONS  /////
+Below are the descriptions of each task.
+Format:
+<base task name>: Overall description.
+	<task 1 descriptor>: task description.
+	<task 2 descriptor>: task description.
+	...
+
+ball_toss: Tossing 15 lbs medicine ball
+	_center: tossing/catching medicine ball forwards
+	_left: tossing/catching medicine ball to the left
+	_right: tossing/catching medicine ball to the right
+
+curb_down: Stepping down from a street curb
+
+curb_up: Stepping up onto a street curb
+
+cutting: Jog/Run into sharp turn
+	_left-fast: 90 degree turn to left during fast running
+	_left-slow: 90 degree turn to left during jogging
+	_right-fast: 90 degree turn to right during fast running
+	_right-slow: 90 degree turn to right during jogging
+
+dynamic_walk: Treadmill calisthenics
+	_butt-kicks: butt kick jogging at 0.8 m/s
+	_heel-walk: walking on heels at 0.4 m/s
+	_high-knees: high knee jogging at 0.8 m/s
+	_toe-walk: walking on toes at 0.4 m/s
+
+incline_walk: Treadmill incline/decline walking at 1.2 m/s
+	_down5: decline of 5 degrees
+	_up5: incline of 5 degrees
+	_down10: decline of 10 degrees
+	_up10: incline of 10 degrees
+
+jump: Jumping trials
+	_fb: forward and backward jumping
+	_hop: hopping in place
+	_vertical: jumping in place for max height
+	_90-1: set 1 of 90 degree jumping (clockwise->counterclockwise->clockwise->counterclockwise->etc.)
+	_90-2: set 2 of 90 degree jumping (clockwise->counterclockwise->clockwise->counterclockwise->etc.)
+	_180: jump and turn 180 degrees (clockwise->counterclockwise->clockwise->counterclockwise->etc.)
+	_lateral: jump side-to-side
+
+lift_weight: lifting weighted/unweighted bag
+	0lbs-l-c: lift 0lbs bag in front (center) of subject with left hand
+	0lbs-l-l: lift 0lbs bag to left of subject with left hand
+	0lbs-r-c: lift 0lbs bag in front (center) of subject with right hand
+	0lbs-r-r: lift 0lbs bag to right of subject with right hand
+	25lbs-l-c: lift 25lbs bag in front (center) of subject with left hand
+	25lbs-l-l: lift 25lbs bag to left of subject with left hand
+	25lbs-r-c: lift 25lbs bag in front (center) of subject with right hand
+	25lbs-r-r: lift 25lbs bag to right of subject with right hand
+	
+lunges: lunging forward and backward with left and right legs
+	_set1: left/right forward/backward lunging
+	_set2: left/right forward/backward lunging
+	_set3: left/right forward/backward lunging
+	_set4: left/right forward/backward lunging
+	_set5: left/right forward/backward lunging
+	_left: lunge laterally to left
+	_right: lunge laterally to right
+
+meander: freeform, slow walking overground
+
+normal_walk: ambulating at different speeds on a level treadmill
+	_0-6: walking at 0.6 m/s
+	_1-2: walking at 1.2 m/s
+	_1-8: walking at 1.8 m/s
+	_2-0: walking at 2.0 m/s
+	_2-5: walking at 2.5 m/s
+	_shuffle: walking at 0.4 m/s
+	_skip: skipping at 1.2 m/s
+
+obstacle_walk: walking while foam block is placed on treadmill to disturb normal walking at 1.0 m/s
+
+poses: standing in static postures (normal standing, feet double shoulder width apart, left foot forward, right foot forward, squat, balance on left foot, balance on right foot, stand on toes, hips to left, hips to right, hips forward, hips backward, point toes in, point toes out, normal stand with 25 lbs weight held to left, normal stand with 25 lbs weight held to right, wide stance standing, wide stance standing w/ left foot forward, wide stance standing w/ right foot forward, normal standing but squeeze legs together)
+
+push: experimenter pushes and pulls subject by torso/shoulders
+
+side_shuffle: lateral shuffling to left and right
+
+sit_to_stand: sit down and stand up from chair
+	_short-arm: sit/stand using short chair w/ arm rests
+	_short-noarm: sit/stand using short chair w/o arm rests
+	_tall-noarm: sit/stand using tall chair w/o arm rests
+
+squats: squatting w/ and w/o added weight
+	_0lbs: bodyweight squats
+	_25lbs: squats with 25 lbs weight
+
+stairs: walking up and down stairs
+	_1_up: stair ascent
+	_2_down: stair descent
+	_3_up: stair ascent
+	_4_down: stair descent
+	_5_up: stair ascent
+	_6_down: stair descent
+	_7_up: stair ascent
+	_8_down: stair descent
+	_9_up: stair ascent
+	_10_down: stair descent
+
+start_stop: starting and stopping walking on overground force plates
+
+step_ups: stepping up onto tall object
+	_left: step up using left leg
+	_right: step up using right leg
+
+tire_run: jogging on toes overground with high knees (as if running through tires)
+
+tug_of_war: pushing and pulling broomstick between subject and experimenter
+
+turn_and_step: from standing, turn to left or right and start walking
+	_left-turn: turn to left
+	_right-turn: turn to right
+
+twister: experimenter calls out feet locations for subject to place feet
+
+walk_backward: walking backward on treadmill
+	_0-6: at 0.6 m/s
+	_0-8: at 0.8 m/s
+	_1-0: at 1.0 m/s
+
+weighted_walk: walking on treadmill at 1.0 m/s with weight
+	_25lbs: carrying 25 lbs weight
+
+/////  TASK GROUPINGS  /////
+ball_toss:
+	ball_toss:
+		_center
+		_left
+		_right
+
+calisthenics:
+	dynamic_walk:
+		_butt-kicks
+		_high-knees	
+	normal_walk:
+		_skip
+	tire_run
+
+curb:
+	curb:
+		_up
+		_down
+
+cutting:
+	cutting:
+		_left-fast
+		_left-slow
+		_right-fast
+		_right-slow
+
+decline:
+	incline:
+		_down5
+		_down10
+
+incline:
+	incline:
+		_up5
+		_up10
+
+jump_across:
+	jump:
+		_fp
+		_lateral
+	side_shuffle
+
+jump_in_place:
+	jump:
+		_hop
+		_vertical
+		_90-1
+		_90-2
+		_90-f
+		_90-s
+		_180
+
+lift_weight:
+	lift_weight:
+		_0lbs-l-c
+		_0lbs-l-l
+		_0lbs-r-c
+		_0lbs-r-r
+		_25lbs-l-c
+		_25lbs-l-l
+		_25lbs-r-c
+		_25lbs-r-r
+
+lunge:
+	lunges
+
+meander:
+	meander
+
+misc:
+	dynamic_walk:
+		_heel-walk
+		_toe-walk
+
+push_pull:
+	push
+
+run:
+	normal_walk:
+		_2-0
+		_2-5
+
+sit_stand:
+	sit_to_stand:
+		_short-arm
+		_short-noarm
+		_tall-noarm
+
+squats:
+	squats:
+		_0lbs
+		_25lbs
+
+stair_ascent:
+	stairs:
+		_up
+
+stair_descent:
+	stairs:
+		_down
+
+stand:
+	poses
+
+start_stop:
+	start_stop
+
+step_over:
+	obstacle_walk
+
+step_ups:
+	step_ups
+
+tug_of_war:
+	tug_of_war
+
+turn:
+	turn_and_step:
+		_left-turn
+		_right-turn
+
+twister:
+	twister
+
+walk:
+	normal_walk:
+		_0-6
+		_1-2
+		_1-8
+		_shuffle
+
+walk_backwards:
+	walk_backward:
+		_0-6
+		_0-8
+		_1-0
+
+weighted_walk:
+	weighted_walk
+
+/////  File Contents for Parsed files  //////
+activity_flag.csv: boolean indicating when each activity occurs within the trial
+	time
+	left
+	right
+
+angle.csv: unfiltered net joint angles (deg)
+	time (sec)
+	hip_flexion_<side> (deg)
+	hip_adduction_<side> (deg)
+	hip_rotation_<side> (deg)
+	knee_angle_<side> (deg)
+	ankle_angle_<side> (deg)
+	subtalar_angle_<side> (deg)
+
+angle_filt.csv: net joint angles with default zero-lag filter (deg)
+	time (sec)
+	hip_flexion_<side> (deg)
+	hip_adduction_<side> (deg)
+	hip_rotation_<side> (deg)
+	knee_angle_<side> (deg)
+	ankle_angle_<side> (deg)
+	subtalar_angle_<side> (deg)
+
+moment.csv: unfiltered net joint moments (Nm/kg)
+	time (sec)
+	hip_flexion_<side>_moment (Nm/kg)
+	hip_adduction_<side>_moment (Nm/kg)
+	hip_rotation_<side>_moment (Nm/kg)
+	knee_angle_<side>_moment (Nm/kg)
+	ankle_angle_<side>_moment (Nm/kg)
+	subtalar_angle_<side>_moment (Nm/kg)
+
+moment_filt.csv: net joint moments filtered with default zero-lag filter (Nm/kg)
+	time (sec)
+	hip_flexion_<side>_moment (Nm/kg)
+	hip_adduction_<side>_moment (Nm/kg)
+	hip_rotation_<side>_moment (Nm/kg)
+	knee_angle_<side>_moment (Nm/kg)
+	ankle_angle_<side>_moment (Nm/kg)
+	subtalar_angle_<side>_moment (Nm/kg)
+
+moment_filt_bio.csv: biological joint moments from subtracting exo interaction torque from moment_filt (Nm/kg)
+	time (sec)
+	hip_flexion_<side>_moment (Nm/kg)
+	hip_adduction_<side>_moment (Nm/kg)
+	hip_rotation_<side>_moment (Nm/kg)
+	knee_angle_<side>_moment (Nm/kg)
+	ankle_angle_<side>_moment (Nm/kg)
+	subtalar_angle_<side>_moment (Nm/kg)
+
+velocity.csv: net joint velocities from angle_filt using central finite differencing (deg/s)
+	time (sec)
+	hip_flexion_<side>_velocity (deg/s)
+	hip_adduction_<side>_velocity (deg/s)
+	hip_rotation_<side>_velocity (deg/s)
+	knee_angle_<side>_velocity (deg/s)
+	ankle_angle_<side>_velocity (deg/s)
+	subtalar_angle_<side>_velocity (deg/s)
+
+power.csv: net joint power from multiplying moment_filt with velocity (W/kg)
+	time (sec)
+	hip_flexion_<side>_power (W/kg)
+	hip_adduction_<side>_power (W/kg)
+	hip_rotation_<side>_power (W/kg)
+	knee_angle_<side>_power (W/kg)
+	ankle_angle_<side>_power (W/kg)
+	subtalar_angle_<side>_power (W/kg)
+
+power_bio.csv: biological joint power from multiplying moment_filt_bio with velocity (W/kg)
+	time (sec)
+	hip_flexion_<side>_power (W/kg)
+	hip_adduction_<side>_power (W/kg)
+	hip_rotation_<side>_power (W/kg)
+	knee_angle_<side>_power (W/kg)
+	ankle_angle_<side>_power (W/kg)
+	subtalar_angle_<side>_power (W/kg)
+
+power_exo.csv: exo joint power from multiplying exo interaction torque with velocity after aligning exo sign conventions with bio sign conventions (W/kg)
+	time (sec)
+	hip_flexion_<side>_power (W/kg)
+	hip_adduction_<side>_power (W/kg)
+	hip_rotation_<side>_power (W/kg)
+	knee_angle_<side>_power (W/kg)
+	ankle_angle_<side>_power (W/kg)
+	subtalar_angle_<side>_power (W/kg)
+
+exo.csv: exo data time-aligned with biomechanical data
+	time (sec)
+	hip_angle_<side> (deg)
+	hip_angle_<side>_velocity (deg/s)
+	hip_angle_<side>_velocity_filt (deg/s)
+	hip_angle_<side>_torque_estimated (Nm/kg)
+	hip_angle_<side>_torque_desired (Nm)
+	hip_angle_<side>_torque_measured (Nm)
+	knee_angle_<side> (deg)
+	knee_angle_<side>_velocity (deg/s)
+	knee_angle_<side>_velocity_filt (deg/s)
+	knee_angle_<side>_torque_estimated (Nm/kg)
+	knee_angle_<side>_torque_desired (Nm)
+	knee_angle_<side>_torque_measured (Nm)
+	thigh_imu_<side>_accel_x (m/s^2)
+	thigh_imu_<side>_accel_y (m/s^2)
+	thigh_imu_<side>_accel_z (m/s^2)
+	thigh_imu_<side>_gyro_x (deg/s)
+	thigh_imu_<side>_gyro_y (deg/s)
+	thigh_imu_<side>_gyro_z (deg/s)
+	shank_imu_<side>_accel_x (m/s^2)
+	shank_imu_<side>_accel_y (m/s^2)
+	shank_imu_<side>_accel_z (m/s^2)
+	shank_imu_<side>_gyro_x (deg/s)
+	shank_imu_<side>_gyro_y (deg/s)
+	shank_imu_<side>_gyro_z (deg/s)
+	foot_imu_<side>_accel_x (m/s^2)
+	foot_imu_<side>_accel_y (m/s^2)
+	foot_imu_<side>_accel_z (m/s^2)
+	foot_imu_<side>_gyro_x (deg/s)
+	foot_imu_<side>_gyro_y (deg/s)
+	foot_imu_<side>_gyro_z (deg/s)
+	insole_<side>_force_y (N)
+	insole_<side>_cop_x (unitless)
+	insole_<side>_cop_z (unitless)
+
+- Notes
+	- torque_estimated is realigned in time to account for torque estimator delay
+	- torque_estimated is NaN when torque estimator was not being used 
+
+exo_sim.csv: simulated exo data based on OpenSim model. This data uses the exo conventions.
+	time (sec)
+	hip_angle_<side> (deg)
+	hip_angle_<side>_velocity (deg/s)
+	hip_angle_<side>_velocity_filt (deg/s)
+	knee_angle_<side> (deg)
+	knee_angle_<side>_velocity (deg/s)
+	knee_angle_<side>_velocity_filt (deg/s)
+	thigh_imu_<side>_accel_x (m/s^2)
+	thigh_imu_<side>_accel_y (m/s^2)
+	thigh_imu_<side>_accel_z (m/s^2)
+	thigh_imu_<side>_gyro_x (deg/s)
+	thigh_imu_<side>_gyro_y (deg/s)
+	thigh_imu_<side>_gyro_z (deg/s)
+	shank_imu_<side>_accel_x (m/s^2)
+	shank_imu_<side>_accel_y (m/s^2)
+	shank_imu_<side>_accel_z (m/s^2)
+	shank_imu_<side>_gyro_x (deg/s)
+	shank_imu_<side>_gyro_y (deg/s)
+	shank_imu_<side>_gyro_z (deg/s)
+	foot_imu_<side>_accel_x (m/s^2)
+	foot_imu_<side>_accel_y (m/s^2)
+	foot_imu_<side>_accel_z (m/s^2)
+	foot_imu_<side>_gyro_x (deg/s)
+	foot_imu_<side>_gyro_y (deg/s)
+	foot_imu_<side>_gyro_z (deg/s)
+	insole_<side>_force_y (N)
+	insole_<side>_cop_x (m)
+	insole_<side>_cop_z (m)
+
+- Notes
+	- insole_<side>_cop_x and _z in exo.csv and exo_sim.csv use different units
+
+imu_sim.csv: simulated IMU data
+- Coordinate System: OpenSim body segment frames
+- Column Names:
+	time (sec)
+	pelvis_imu_<side>_accel_x (m/s^2)
+	pelvis_imu_<side>_accel_y (m/s^2)
+	pelvis_imu_<side>_accel_z (m/s^2)
+	pelvis_imu_<side>_gyro_x (deg/s)
+	pelvis_imu_<side>_gyro_y (deg/s)
+	pelvis_imu_<side>_gyro_z (deg/s)
+	thigh_imu_<side>_accel_x (m/s^2)
+	thigh_imu_<side>_accel_y (m/s^2)
+	thigh_imu_<side>_accel_z (m/s^2)
+	thigh_imu_<side>_gyro_x (deg/s)
+	thigh_imu_<side>_gyro_y (deg/s)
+	thigh_imu_<side>_gyro_z (deg/s)
+	shank_imu_<side>_accel_x (m/s^2)
+	shank_imu_<side>_accel_y (m/s^2)
+	shank_imu_<side>_accel_z (m/s^2)
+	shank_imu_<side>_gyro_x (deg/s)
+	shank_imu_<side>_gyro_y (deg/s)
+	shank_imu_<side>_gyro_z (deg/s)
+	foot_imu_<side>_accel_x (m/s^2)
+	foot_imu_<side>_accel_y (m/s^2)
+	foot_imu_<side>_accel_z (m/s^2)
+	foot_imu_<side>_gyro_x (deg/s)
+	foot_imu_<side>_gyro_y (deg/s)
+	foot_imu_<side>_gyro_z (deg/s)
+
+insole_sim.csv: simulated 6-axis insole data
+- Coordinate System: OpenSim left and right foot frames
+- Column Names:
+	time (sec)
+	insole_<side>_force_x (N)
+	insole_<side>_force_y (N)
+	insole_<side>_force_z (N)
+	insole_<side>_cop_x (m)
+	insole_<side>_cop_z (m)
+
+grf.csv: filtered GRF (N) and CoP (m) data in the ground frame
+	time (sec)
+	fp_<side>_force_x (N)
+	fp_<side>_force_y (N)
+	fp_<side>_force_z (N)
+	fp_<side>_cop_x (m)
+	fp_<side>_cop_y (m)
+	fp_<side>_cop_z (m)

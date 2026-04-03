@@ -1,0 +1,44 @@
+{
+  "t": {
+    "gender": "男",
+    "height": 1.0,
+    "weight": 1.0,
+    "age": 1,
+    "params": {
+      "hip_tq_max": 0.0,
+      "hip_tq_min": -15.0,
+      "hip_ass_coe": -20.0,
+      "knee_tq_max": 15.0,
+      "knee_tq_min": 0.0,
+      "knee_ass_coe": 30.0,
+      "hip_tq_max_slope": 200.0,
+      "hip_tq_min_slope": -50.0,
+      "knee_tq_max_slope": 500.0,
+      "knee_tq_min_slope": -200.0,
+      "assis_mode": 0,
+      "motor_enable": 0,
+      "calibrate_enable": 0
+    }
+  },
+  "zh": {
+    "gender": "男",
+    "height": 172.0,
+    "weight": 56.0,
+    "age": 35,
+    "params": {
+      "hip_tq_max": 0.0,
+      "hip_tq_min": -15.0,
+      "hip_ass_coe": -20.0,
+      "knee_tq_max": 15.0,
+      "knee_tq_min": 0.0,
+      "knee_ass_coe": 30.0,
+      "hip_tq_max_slope": 500.0,
+      "hip_tq_min_slope": -40.0,
+      "knee_tq_max_slope": 500.0,
+      "knee_tq_min_slope": -200.0,
+      "assis_mode": 0,
+      "motor_enable": 0,
+      "calibrate_enable": 0
+    }
+  }
+}
